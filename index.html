@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeCheck - Discover Your Vibe</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <a href="#home" class="logo">✦ VIBECHECK</a>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#explore">Explore</a></li>
+            <li><a href="#mood">Mood Check</a></li>
+            <li><a href="#challenge">Challenge</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <a href="#explore" class="nav-btn">Get Started ↗</a>
+    </nav>
+
+
+    <!-- HOMEPAGE / HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+            <span class="tagline">✦ MORE THAN JUST A QUIZ ✦</span>
+
+            <h1>Discover<br>Your <span>Vibe.</span></h1>
+
+            <p>
+                Curious about yourself?
+                Explore your personality, mood and interests
+                through fun interactive quizzes.
+            </p>
+
+            <a href="#explore" class="main-btn">
+                Let's Find Your Vibe ✨
+            </a>
+
+            <p class="small-text">
+                ♡ Fun quizzes. Real discoveries. Just be YOU.
+            </p>
+        </div>
+
+        <div class="hero-image">
+            <div class="circle">✨</div>
+            <div class="floating one">🦋<br>Be Yourself</div>
+            <div class="floating two">🌷<br>Find Your Vibe</div>
+        </div>
+
+    </section>
+
+
+    <!-- EXPLORE SECTION -->
+    <section class="explore" id="explore">
+
+        <div class="heading">
+            <span>YOUR JOURNEY STARTS HERE</span>
+            <h2>Explore Your Vibe ✨</h2>
+            <p>Choose an activity and discover something new about yourself.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card purple">
+                <div class="icon">🪞</div>
+                <small>01 / DISCOVER</small>
+                <h3>Personality Quiz</h3>
+                <p>Are you an introvert, extrovert or ambivert?</p>
+                <button type="button" class="card-link" data-activity="personality">Explore Now →</button>
+            </div>
+
+            <div class="card pink">
+                <div class="icon">🌷</div>
+                <small>02 / FEEL</small>
+                <h3>Mood Checker</h3>
+                <p>How are you feeling today? Let's find out!</p>
+                <a href="#mood" class="card-link">Check Mood →</a>
+            </div>
+
+            <div class="card blue">
+                <div class="icon">🎧</div>
+                <small>03 / LISTEN</small>
+                <h3>Music Vibe</h3>
+                <p>Discover your music personality and soundtrack.</p>
+                <button type="button" class="card-link" data-activity="music">Find My Vibe →</button>
+            </div>
+
+            <div class="card yellow">
+                <div class="icon">⚡</div>
+                <small>04 / TRY</small>
+                <h3>Random Challenge</h3>
+                <p>Try something fun and make your day different.</p>
+                <button type="button" class="card-link" data-activity="challenge">Take Challenge →</button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- MOOD SECTION -->
+    <section class="mood-section" id="mood">
+
+        <span>HOW ARE YOU TODAY?</span>
+        <h2>What's Your Mood? ♡</h2>
+        <p>Every day has a different vibe. Tap how you feel today!</p>
+
+        <div class="moods" role="group" aria-label="Select your mood">
+            <button type="button" class="mood-btn" data-mood="happy">😊<small>Happy</small></button>
+            <button type="button" class="mood-btn" data-mood="sad">🥺<small>Sad</small></button>
+            <button type="button" class="mood-btn" data-mood="bored">😴<small>Bored</small></button>
+            <button type="button" class="mood-btn" data-mood="chill">😎<small>Chill</small></button>
+            <button type="button" class="mood-btn" data-mood="excited">🤩<small>Excited</small></button>
+        </div>
+
+        <div class="mood-result" id="mood-result" aria-live="polite" hidden></div>
+
+    </section>
+
+
+    <!-- CHALLENGE SECTION -->
+    <section class="challenge-section" id="challenge">
+
+        <div class="challenge-box">
+            <div class="icon">🎯</div>
+
+            <h2>Ready for a Little Challenge?</h2>
+
+            <p>
+                Step out of your comfort zone.
+                Try something new and make today memorable!
+            </p>
+
+            <button type="button" class="main-btn" data-activity="challenge">
+                Generate a Challenge ✦
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+
+        <span>GET TO KNOW US</span>
+
+        <h2>More Than Just A Quiz.</h2>
+
+        <p>
+            VibeCheck is a fun interactive platform designed
+            to help you explore your personality, understand
+            your daily mood and discover your interests.
+            Because everyone has their own unique vibe!
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>✦ VIBECHECK</h2>
+        <p>Discover yourself. Enjoy the moment. Be YOU.</p>
+        <hr>
+        <small>© 2026 VibeCheck. All Rights Reserved.</small>
+    </footer>
+
+
+    <!-- INTERACTIVE MODAL -->
+    <div class="modal-backdrop" id="activity-modal" hidden>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+echo "# VIBECHECK" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/lydiadamia/VIBECHECK.git
+git push -u origin main
