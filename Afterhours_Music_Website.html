@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport configuration for responsive mobile and desktop rendering -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8" />
+  <title>Afterhours Music Website</title>
+
+  <!-- Load Tailwind CSS for responsive layout & warm cream/brown aesthetic -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Inter & Cormorant Garamond fonts for warm editorial elegance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FBF7F0",
+            ivory: "#FFFDF9",
+            beige: "#F2E9DC",
+            sand: "#E5D7C3",
+            latte: "#C7AF92",
+            caramel: "#9C7A54",
+            espresso: "#3E2A1E",
+            cocoa: "#261810"
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+            serif: ["Cormorant Garamond", "Georgia", "serif"]
+          },
+          boxShadow: {
+            soft: "0 10px 30px -10px rgba(62, 42, 30, 0.08)",
+            card: "0 6px 20px -6px rgba(62, 42, 30, 0.06)"
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base warm neutral palette and smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FBF7F0;
+      color: #3E2A1E;
+    }
+
+    body {
+      background-color: #FBF7F0;
+      color: #3E2A1E;
+      overflow-x: hidden;
+    }
+
+    /* Subtle transition for view switching and interactive controls */
+    .fade-in {
+      animation: fadeIn 0.32s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom scrollbar for warm editorial feel */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2E9DC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7AF92;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9C7A54;
+    }
+
+    /* =====================================================================
+       OFFLINE / FILES APP FALLBACK STYLES
+       Memastikan susun atur, warna, saiz ikon SVG & kad kekal cantik
+       walaupun Tailwind CDN disekat oleh Quick Look (iOS/iPadOS Files).
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+    h1, h2, h3, h4, .font-serif {
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    /* Hadkan saiz ikon SVG supaya tidak membesar apabila dibuka offline */
+    svg {
+      max-width: 24px;
+      max-height: 24px;
+      flex-shrink: 0;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(255, 253, 249, 0.96);
+      border-bottom: 1px solid #E5D7C3;
+    }
+    header > div, main, footer > div {
+      max-width: 80rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    header .flex.items-center.justify-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 4.5rem;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    button, a {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .nav-btn, .mobile-nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #3E2A1E;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .nav-btn.bg-espresso, .mobile-nav-btn.bg-espresso, .bg-espresso {
+      background-color: #3E2A1E;
+      color: #FFFDF9;
+    }
+    .bg-ivory {
+      background-color: #FFFDF9;
+    }
+    .bg-beige {
+      background-color: #F2E9DC;
+      color: #3E2A1E;
+    }
+    .bg-cream {
+      background-color: #FBF7F0;
+    }
+    .text-espresso {
+      color: #3E2A1E;
+    }
+    .text-caramel {
+      color: #9C7A54;
+    }
+    .text-ivory {
+      color: #FFFDF9;
+    }
+    .border-sand {
+      border-color: #E5D7C3;
+    }
+    .rounded-3xl {
+      border-radius: 1.5rem;
+    }
+    .rounded-2xl {
+      border-radius: 1rem;
+    }
+    .rounded-xl {
+      border-radius: 0.75rem;
+    }
+    .rounded-full {
+      border-radius: 9999px;
+    }
+    .border {
+      border-style: solid;
+      border-width: 1px;
+    }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-7 { padding: 1.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 768px) {
+      .md\:flex { display: flex; }
+      .md\:hidden { display: none !important; }
+      .md\:grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .lg\:grid-cols-12 {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+    }
+    /* Gaya kemas untuk imej artwork supaya tidak nampak pecah */
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: linear-gradient(135deg, #E5D7C3, #C7AF92);
+      color: #3E2A1E;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+    .gap-8 { gap: 2rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .space-y-8 > * + * { margin-top: 2rem; }
+    .space-y-16 > * + * { margin-top: 4rem; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .inline-flex { display: inline-flex; }
+    .aspect-square { aspect-ratio: 1 / 1; }
+    .overflow-hidden { overflow: hidden; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-3xl { font-size: 1.875rem; }
+    .text-4xl { font-size: 2.25rem; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .font-medium { font-weight: 500; }
+    .italic { font-style: italic; }
+    .leading-none { line-height: 1; }
+    .leading-relaxed { line-height: 1.625; }
+    .hero-art-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      aspect-ratio: 1 / 1;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    main {
+      padding-top: 2rem;
+      padding-bottom: 3rem;
+    }
+    footer {
+      background-color: #FFFDF9;
+      border-top: 1px solid #E5D7C3;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-cream text-espresso selection:bg-sand selection:text-cocoa">
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-sand/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo & Name -->
+        <button
+          type="button"
+          onclick="navigateTo('home')"
+          class="flex items-center gap-2.5 text-left group focus:outline-none p-1 rounded-xl"
+          aria-label="afterhours. Home"
+        >
+          <span class="w-9 h-9 rounded-full bg-espresso text-ivory flex items-center justify-center shadow-sm group-hover:bg-cocoa transition-colors">
+            <!-- Minimalist crescent & vinyl note icon -->
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </span>
+          <div>
+            <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-espresso block leading-none">
+              afterhours.
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary Navigation">
+          <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all">
+            Home
+          </button>
+          <button type="button" data-nav="discover" onclick="navigateTo('discover')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all">
+            Discover
+          </button>
+          <button type="button" data-nav="playlists" onclick="navigateTo('playlists')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all">
+            Playlists
+          </button>
+          <button type="button" data-nav="favourites" onclick="navigateTo('favourites')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all inline-flex items-center gap-1.5">
+            <span>Favourites</span>
+            <span id="nav-fav-count" class="text-xs px-2 py-0.5 rounded-full bg-beige text-espresso font-semibold">0</span>
+          </button>
+          <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all">
+            About
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onclick="navigateTo('favourites')"
+            class="p-2.5 rounded-full bg-beige text-espresso hover:bg-sand transition-colors relative"
+            aria-label="View Favourites"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span id="mobile-fav-badge" class="sr-only">0 favourites</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            onclick="toggleMobileMenu()"
+            class="p-2.5 rounded-xl bg-beige text-espresso hover:bg-sand transition-colors"
+            aria-expanded="false"
+            aria-label="Toggle Navigation Menu"
+          >
+            <svg id="menu-icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory border-t border-sand px-4 py-4 space-y-1.5 shadow-soft">
+      <button type="button" data-nav="home" onclick="navigateTo('home')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-medium transition-colors">
+        Home
+      </button>
+      <button type="button" data-nav="discover" onclick="navigateTo('discover')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-medium transition-colors">
+        Discover
+      </button>
+      <button type="button" data-nav="playlists" onclick="navigateTo('playlists')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-medium transition-colors">
+        Playlists
+      </button>
+      <button type="button" data-nav="favourites" onclick="navigateTo('favourites')" class="mobile-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition-colors">
+        <span>Favourites</span>
+        <span id="mobile-nav-fav-count" class="text-xs px-2.5 py-1 rounded-full bg-beige text-espresso font-semibold">0</span>
+      </button>
+      <button type="button" data-nav="about" onclick="navigateTo('about')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-medium transition-colors">
+        About
+      </button>
+    </div>
+  </header>
+
+  <!-- NON-BLOCKING TOAST / MESSAGE BANNER (replaces alert/confirm) -->
+  <div id="status-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm">
+    <div class="bg-espresso text-ivory px-4 py-3 rounded-2xl shadow-lg border border-caramel/40 flex items-center gap-3 text-sm">
+      <span id="status-toast-text" class="flex-1"></span>
+      <button type="button" onclick="hideToast()" class="text-latte hover:text-ivory p-1" aria-label="Dismiss notification">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <!-- ===================================================================== -->
+    <!-- 1. HOME PAGE VIEW                                                     -->
+    <!-- ===================================================================== -->
+    <section id="view-home" class="page-view space-y-16 sm:space-y-20 fade-in">
+      <!-- Hero Banner -->
+      <div class="relative rounded-3xl bg-ivory border border-sand p-7 sm:p-12 lg:p-14 shadow-soft overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-beige border border-sand text-xs sm:text-sm font-medium text-caramel">
+              <span>Editorial Mood &amp; Track Discovery</span>
+              <span>•</span>
+              <span>Malay · English · Korean</span>
+            </div>
+
+            <div class="space-y-2">
+              <p class="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-espresso">
+                afterhours.
+              </p>
+              <h1 class="font-serif italic text-2xl sm:text-4xl text-caramel font-medium">
+                “Your soundtrack, after hours.”
+              </h1>
+            </div>
+
+            <p class="text-base sm:text-lg text-espresso/80 max-w-2xl leading-relaxed">
+              A warm, unhurried music discovery space crafted for late evenings, quiet mornings, rainy afternoons, and every shift in mood. Explore curated playlists, filter by language and genre, take the Music Vibe Quiz, and open verified tracks directly in Spotify.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+              <button
+                type="button"
+                onclick="navigateTo('discover')"
+                class="px-6 py-3.5 rounded-full bg-espresso text-ivory font-medium text-sm sm:text-base hover:bg-cocoa transition-all shadow-sm"
+              >
+                Explore Library
+              </button>
+              <button
+                type="button"
+                onclick="scrollToQuiz()"
+                class="px-6 py-3.5 rounded-full bg-beige text-espresso border border-sand font-medium text-sm sm:text-base hover:bg-sand transition-all"
+              >
+                Take Music Vibe Quiz
+              </button>
+              <button
+                type="button"
+                onclick="navigateTo('playlists')"
+                class="px-5 py-3.5 rounded-full text-espresso/85 hover:text-espresso hover:bg-beige/70 font-medium text-sm sm:text-base transition-colors"
+              >
+                Browse 6 Playlists →
+              </button>
+            </div>
+          </div>
+
+          <!-- Editorial Visual Showcase -->
+          <div class="lg:col-span-5">
+            <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
+              <div class="space-y-3.5 sm:space-y-4">
+                <div class="hero-art-card border border-sand shadow-card" style="background: linear-gradient(135deg, #261810, #4A3224); color: #FBF7F0;">
+                  <div>
+                    <div style="font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; font-family: Inter, sans-serif; margin-bottom: 0.35rem;">Playlist</div>
+                    <div>Late Night</div>
+                  </div>
+                </div>
+                <div class="rounded-2xl bg-beige/90 border border-sand p-4">
+                  <p class="text-xs uppercase tracking-wider text-caramel font-semibold">Official Links Only</p>
+                  <p class="text-sm text-espresso/85 mt-1">
+                    Every track opens directly in Spotify with zero embedded players.
+                  </p>
+                </div>
+              </div>
+              <div class="space-y-3.5 sm:space-y-4 pt-6 sm:pt-8">
+                <div class="rounded-2xl bg-espresso text-ivory p-4 shadow-card">
+                  <p class="font-serif italic text-lg text-latte">Quiet &amp; Cosy</p>
+                  <p class="text-xs text-ivory/80 mt-1">
+                    Hand-picked moods from soft mornings to rainy days.
+                  </p>
+                </div>
+                <div class="hero-art-card border border-sand shadow-card" style="background: linear-gradient(135deg, #E5D7C3, #C7AF92); color: #3E2A1E;">
+                  <div>
+                    <div style="font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; font-family: Inter, sans-serif; margin-bottom: 0.35rem;">Playlist</div>
+                    <div>Soft Morning</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Music Categories Introduction -->
+      <section class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-caramel font-semibold">Language Categories</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-1">
+              Sounds Across Three Languages
+            </h2>
+          </div>
+          <p class="text-sm text-espresso/75 max-w-md">
+            Focusing on popular and trending releases, with select timeless favourites that suit the mood.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div
+            onclick="filterDiscoverByLanguage('Malay')"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter')filterDiscoverByLanguage('Malay')"
+            class="cursor-pointer rounded-2xl bg-ivory border border-sand p-6 hover:border-caramel hover:shadow-card transition-all group"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-beige text-espresso">Malay</span>
+              <span class="text-xs text-caramel group-hover:translate-x-1 transition-transform">Explore →</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-espresso">Malay Selections</h3>
+            <p class="text-sm text-espresso/75 mt-2 leading-relaxed">
+              Popular and trending Malaysian tracks spanning soulful ballads, modern pop, and comforting acoustic melodies.
+            </p>
+          </div>
+
+          <div
+            onclick="filterDiscoverByLanguage('English')"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter')filterDiscoverByLanguage('English')"
+            class="cursor-pointer rounded-2xl bg-ivory border border-sand p-6 hover:border-caramel hover:shadow-card transition-all group"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-beige text-espresso">English</span>
+              <span class="text-xs text-caramel group-hover:translate-x-1 transition-transform">Explore →</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-espresso">English Selections</h3>
+            <p class="text-sm text-espresso/75 mt-2 leading-relaxed">
+              Chart-topping pop duets, indie-pop anthems, and emotional ballads suited for late nights and golden hours.
+            </p>
+          </div>
+
+          <div
+            onclick="filterDiscoverByLanguage('Korean')"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter')filterDiscoverByLanguage('Korean')"
+            class="cursor-pointer rounded-2xl bg-ivory border border-sand p-6 hover:border-caramel hover:shadow-card transition-all group"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-beige text-espresso">Korean</span>
+              <span class="text-xs text-caramel group-hover:translate-x-1 transition-transform">Explore →</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-espresso">Korean Selections</h3>
+            <p class="text-sm text-espresso/75 mt-2 leading-relaxed">
+              Trending Korean pop, R&amp;B longing, and bright upbeat tracks with verified official Spotify track links.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Playlists Preview -->
+      <section class="space-y-6">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-caramel font-semibold">Mood Collections</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-1">
+              Featured Playlists
+            </h2>
+          </div>
+          <button
+            type="button"
+            onclick="navigateTo('playlists')"
+            class="text-sm font-medium text-espresso hover:text-caramel underline underline-offset-4"
+          >
+            View all 6 playlists
+          </button>
+        </div>
+
+        <div id="home-featured-playlists" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Recommended Songs -->
+      <section class="space-y-6">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-caramel font-semibold">Curated For You</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-1">
+              Recommended Songs
+            </h2>
+          </div>
+          <button
+            type="button"
+            onclick="navigateTo('discover')"
+            class="text-sm font-medium text-espresso hover:text-caramel underline underline-offset-4"
+          >
+            See full library
+          </button>
+        </div>
+
+        <div id="home-recommended-songs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Popular Music Selections -->
+      <section class="space-y-6">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-caramel font-semibold">Crowd Favourites</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-1">
+              Popular Music Selections
+            </h2>
+          </div>
+          <button
+            type="button"
+            onclick="filterDiscoverByTag('popular')"
+            class="text-sm font-medium text-espresso hover:text-caramel underline underline-offset-4"
+          >
+            All popular tracks
+          </button>
+        </div>
+
+        <div id="home-popular-songs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Recently Added Songs -->
+      <section class="space-y-6">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-caramel font-semibold">Freshly Curated</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-1">
+              Recently Added Songs
+            </h2>
+          </div>
+          <button
+            type="button"
+            onclick="filterDiscoverByTag('recent')"
+            class="text-sm font-medium text-espresso hover:text-caramel underline underline-offset-4"
+          >
+            All recent additions
+          </button>
+        </div>
+
+        <div id="home-recent-songs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Interactive Music Vibe Quiz Section -->
+      <section id="music-vibe-quiz" class="rounded-3xl bg-ivory border border-sand p-6 sm:p-10 lg:p-12 shadow-soft space-y-8">
+        <div class="max-w-2xl space-y-2">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-beige text-caramel uppercase tracking-wider">
+            Interactive Discovery
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+            Music Vibe Quiz
+          </h2>
+          <p class="text-sm sm:text-base text-espresso/80 leading-relaxed">
+            Answer five quick questions about your listening mood and discover whether you resonate most with <strong>Chill Soul</strong>, <strong>Main Character Energy</strong>, <strong>Party Lover</strong>, or <strong>Sad Song Enthusiast</strong>.
+          </p>
+        </div>
+
+        <div id="quiz-container" class="space-y-6">
+          <!-- Quiz questions or result rendered dynamically via JS -->
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. DISCOVER PAGE VIEW                                                  -->
+    <!-- ===================================================================== -->
+    <section id="view-discover" class="page-view hidden space-y-8 fade-in">
+      <div class="space-y-2">
+        <p class="text-xs uppercase tracking-widest text-caramel font-semibold">Music Library</p>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">Discover</h1>
+        <p class="text-sm sm:text-base text-espresso/80 max-w-2xl">
+          Search and filter our curated library of Malay, English, and Korean tracks. Click “Listen on Spotify” on any card to open the official track page.
+        </p>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="rounded-2xl bg-ivory border border-sand p-5 sm:p-6 shadow-card space-y-5">
+        <!-- Search Input -->
+        <div class="relative">
+          <label for="discover-search" class="sr-only">Search by song title, artist, language, or genre</label>
+          <input
+            id="discover-search"
+            type="text"
+            oninput="applyDiscoverFilters()"
+            placeholder="Search by song title, artist, language (Malay, English, Korean), or genre..."
+            class="w-full rounded-xl bg-cream border border-sand px-4 py-3.5 pr-11 text-sm sm:text-base text-espresso placeholder:text-espresso/45 focus:outline-none focus:border-caramel"
+          />
+          <button
+            type="button"
+            id="clear-search-btn"
+            onclick="clearSearchInput()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs px-2.5 py-1 rounded-full bg-beige text-espresso hover:bg-sand"
+          >
+            Clear
+          </button>
+        </div>
+
+        <!-- Language & Collection Pills -->
+        <div class="space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wider text-caramel">Language &amp; Highlights</p>
+          <div id="language-filter-group" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Genre Pills -->
+        <div class="space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wider text-caramel">Genre</p>
+          <div id="genre-filter-group" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Count & Reset -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p id="discover-results-count" class="text-sm font-medium text-espresso/80"></p>
+        <button
+          type="button"
+          onclick="resetDiscoverFilters()"
+          class="text-xs sm:text-sm font-medium px-4 py-2 rounded-full bg-beige text-espresso hover:bg-sand transition-colors"
+        >
+          Reset All Filters
+        </button>
+      </div>
+
+      <!-- Song Grid or Empty State -->
+      <div id="discover-songs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated via JS -->
+      </div>
+
+      <div id="discover-empty-state" class="hidden rounded-2xl bg-ivory border border-sand p-10 text-center space-y-3">
+        <p class="font-serif text-2xl font-bold text-espresso">No matching tracks found</p>
+        <p class="text-sm text-espresso/75 max-w-md mx-auto">
+          Try another keyword, switch language or genre filters, or reset filters to browse the full afterhours. collection.
+        </p>
+        <button
+          type="button"
+          onclick="resetDiscoverFilters()"
+          class="mt-2 px-5 py-2.5 rounded-full bg-espresso text-ivory text-sm font-medium hover:bg-cocoa transition-colors"
+        >
+          Show All Songs
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. PLAYLISTS PAGE VIEW                                                -->
+    <!-- ===================================================================== -->
+    <section id="view-playlists" class="page-view hidden space-y-8 fade-in">
+      <!-- All Six Playlists Overview -->
+      <div id="playlists-overview">
+        <div class="space-y-2 mb-8">
+          <p class="text-xs uppercase tracking-widest text-caramel font-semibold">Six Moods</p>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">Playlists</h1>
+          <p class="text-sm sm:text-base text-espresso/80 max-w-2xl">
+            Select a mood playlist below to browse its curated songs, save favourites, and open tracks directly on Spotify.
+          </p>
+        </div>
+
+        <div id="playlists-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Single Playlist Detail View -->
+      <div id="playlist-detail" class="hidden space-y-8">
+        <div class="flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onclick="closePlaylistDetail()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ivory border border-sand text-sm font-medium text-espresso hover:bg-beige transition-colors"
+          >
+            <span>← Back to All Playlists</span>
+          </button>
+        </div>
+
+        <div id="playlist-detail-header" class="rounded-3xl bg-ivory border border-sand p-6 sm:p-10 shadow-soft">
+          <!-- Populated via JS -->
+        </div>
+
+        <div id="playlist-detail-songs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. FAVOURITES PAGE VIEW                                               -->
+    <!-- ===================================================================== -->
+    <section id="view-favourites" class="page-view hidden space-y-8 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <p class="text-xs uppercase tracking-widest text-caramel font-semibold">Saved In Your Browser</p>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">Favourites</h1>
+          <p class="text-sm sm:text-base text-espresso/80 max-w-2xl">
+            Your saved tracks stay stored in your browser’s local storage across visits and refreshes.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="clear-favourites-btn"
+          onclick="clearAllFavourites()"
+          class="hidden self-start sm:self-auto px-4 py-2.5 rounded-full bg-beige border border-sand text-xs sm:text-sm font-medium text-espresso hover:bg-sand transition-colors"
+        >
+          Clear Favourites
+        </button>
+      </div>
+
+      <div id="favourites-songs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated via JS -->
+      </div>
+
+      <div id="favourites-empty-state" class="rounded-3xl bg-ivory border border-sand p-10 sm:p-14 text-center space-y-4 shadow-card">
+        <div class="w-12 h-12 rounded-full bg-beige text-caramel mx-auto flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">No favourite songs yet</h2>
+        <p class="text-sm sm:text-base text-espresso/75 max-w-md mx-auto">
+          Tap the heart icon on any song card in Discover, Playlists, or Home to save it here for quick access.
+        </p>
+        <div class="pt-2">
+          <button
+            type="button"
+            onclick="navigateTo('discover')"
+            class="px-6 py-3 rounded-full bg-espresso text-ivory text-sm font-medium hover:bg-cocoa transition-colors"
+          >
+            Discover Songs
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. ABOUT PAGE VIEW                                                    -->
+    <!-- ===================================================================== -->
+    <section id="view-about" class="page-view hidden max-w-4xl mx-auto space-y-8 fade-in">
+      <div class="rounded-3xl bg-ivory border border-sand p-7 sm:p-12 shadow-soft space-y-6">
+        <div class="space-y-2">
+          <p class="text-xs uppercase tracking-widest text-caramel font-semibold">About afterhours.</p>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">
+            Your soundtrack, after hours.
+          </h1>
+        </div>
+
+        <blockquote class="border-l-4 border-caramel pl-5 py-1 font-serif italic text-xl sm:text-2xl text-espresso/90 leading-relaxed">
+          “afterhours. is a space for music lovers to discover songs that match every mood, moment and feeling. Whether it is a quiet night, a rainy afternoon or a fresh morning, there is always a song waiting for you.”
+        </blockquote>
+
+        <div class="space-y-4 text-sm sm:text-base text-espresso/80 leading-relaxed">
+          <p>
+            <strong>Purpose of afterhours.:</strong> Music discovery often feels noisy or rushed. afterhours. is designed as a calm, warm editorial space where listeners can explore Malay, English, and Korean songs grouped around real everyday moods—like <em>Late Night</em>, <em>Soft Morning</em>, <em>Rainy Days</em>, <em>Love Notes</em>, <em>Healing</em>, and <em>Feel Good</em>—or uncover their current mood through the interactive <em>Music Vibe Quiz</em>.
+          </p>
+          <p>
+            <strong>Official Spotify Destination:</strong> afterhours. does not use embedded players, iframes, or simulated audio playback. Every song card links directly to its verified official Spotify track page (<code class="px-1.5 py-0.5 rounded bg-beige text-espresso text-xs">https://open.spotify.com/track/...</code>) so you can listen seamlessly in Spotify.
+          </p>
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onclick="navigateTo('discover')"
+            class="px-6 py-3 rounded-full bg-espresso text-ivory text-sm font-medium hover:bg-cocoa transition-colors"
+          >
+            Start Discovering
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('playlists')"
+            class="px-6 py-3 rounded-full bg-beige text-espresso border border-sand text-sm font-medium hover:bg-sand transition-colors"
+          >
+            Explore Playlists
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-ivory border-t border-sand mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-espresso/75">
+      <div class="flex items-center gap-2">
+        <span class="font-serif text-xl font-bold text-espresso">afterhours.</span>
+        <span>—</span>
+        <span class="italic font-serif text-base">Your soundtrack, after hours.</span>
+      </div>
+      <p class="text-xs text-espresso/65 text-center sm:text-right">
+        Official Spotify links only · No embedded players · Favourites saved locally in your browser
+      </p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION DATA & LOGIC                                                -->
+  <!-- ======================================================================= -->
+  <script>
+    /**
+     * Curated song catalog for afterhours.
+     * ONLY tracks with verified Spotify track URLs from search results are included.
+     * No invented Spotify URLs or fake audio players.
+     */
+    const SONGS = [
+      {
+        id: "die-with-a-smile",
+        title: "Die With A Smile",
+        artist: "Lady Gaga & Bruno Mars",
+        language: "English",
+        genre: "Ballad",
+        year: 2024,
+        spotifyId: "2plbrEY59IikOBgBGLjaoe",
+        cover: "https://placehold.co/400x400/3E2A1E/FBF7F0?text=Die+With+A+Smile",
+        popular: true,
+        recommended: true,
+        recent: true,
+        playlists: ["late-night", "rainy-days", "love-notes", "healing"]
+      },
+      {
+        id: "birds-of-a-feather",
+        title: "BIRDS OF A FEATHER",
+        artist: "Billie Eilish",
+        language: "English",
+        genre: "Pop",
+        year: 2024,
+        spotifyId: "6dOtVTDdiauQNBQEDOtlAB",
+        cover: "https://placehold.co/400x400/9C7A54/FFFDF9?text=Birds+Of+A+Feather",
+        popular: true,
+        recommended: true,
+        recent: false,
+        playlists: ["love-notes", "feel-good", "soft-morning"]
+      },
+      {
+        id: "apt-rose-bruno",
+        title: "APT.",
+        artist: "ROSÉ & Bruno Mars",
+        language: "Korean",
+        genre: "Pop",
+        year: 2024,
+        spotifyId: "5vNRhkKd0yEAg8suGBpjeY",
+        cover: "https://placehold.co/400x400/C7AF92/261810?text=APT.",
+        popular: true,
+        recommended: true,
+        recent: true,
+        playlists: ["feel-good"]
+      },
+      {
+        id: "who-jimin",
+        title: "Who",
+        artist: "Jimin",
+        language: "Korean",
+        genre: "R&B",
+        year: 2024,
+        spotifyId: "7tI8dRuH2Yc6RuoTjxo4dU",
+        cover: "https://placehold.co/400x400/261810/F2E9DC?text=Who",
+        popular: true,
+        recommended: true,
+        recent: true,
+        playlists: ["late-night", "love-notes"]
+      },
+      {
+        id: "mantra-jennie",
+        title: "Mantra",
+        artist: "JENNIE",
+        language: "Korean",
+        genre: "Pop",
+        year: 2024,
+        spotifyId: "1kUyOJb3fzUo8r0OCz5SQk",
+        cover: "https://placehold.co/400x400/5C3D2E/FFFDF9?text=Mantra",
+        popular: true,
+        recommended: false,
+        recent: true,
+        playlists: ["feel-good", "soft-morning"]
+      },
+      {
+        id: "golden-hour-jvke",
+        title: "golden hour",
+        artist: "JVKE",
+        language: "English",
+        genre: "Pop",
+        year: 2022,
+        spotifyId: "6GD1eomgaGT1Epto6Q5eAo",
+        cover: "https://placehold.co/400x400/E5D7C3/3E2A1E?text=golden+hour",
+        popular: true,
+        recommended: false,
+        recent: false,
+        playlists: ["soft-morning", "love-notes", "feel-good"]
+      },
+      {
+        id: "golden-huntrx",
+        title: "Golden",
+        artist: "HUNTR/X, EJae, AUDREY NUNA, REI AMI",
+        language: "Korean",
+        genre: "Pop",
+        year: 2025,
+        spotifyId: "1CPZ5BxNNd0n0nF4Orb9JS",
+        cover: "https://placehold.co/400x400/8A6542/FFFDF9?text=Golden",
+        popular: true,
+        recommended: true,
+        recent: true,
+        playlists: ["feel-good", "soft-morning"]
+      },
+      {
+        id: "soda-pop-saja-boys",
+        title: "Soda Pop",
+        artist: "Saja Boys",
+        language: "Korean",
+        genre: "Pop",
+        year: 2025,
+        spotifyId: "02sy7FAs8dkDNYsHp4Ul3f",
+        cover: "https://placehold.co/400x400/B89672/261810?text=Soda+Pop",
+        popular: false,
+        recommended: false,
+        recent: true,
+        playlists: ["feel-good"]
+      },
+      {
+        id: "takedown-huntrx",
+        title: "Takedown",
+        artist: "HUNTR/X, EJae, AUDREY NUNA, REI AMI",
+        language: "Korean",
+        genre: "Pop",
+        year: 2025,
+        spotifyId: "0MHStU0muAIEMbwdnebYu2",
+        cover: "https://placehold.co/400x400/4A3224/FBF7F0?text=Takedown",
+        popular: false,
+        recommended: false,
+        recent: true,
+        playlists: ["feel-good"]
+      },
+      {
+        id: "penghuni-mimpi-ria",
+        title: "penghuni_mimpi.wav",
+        artist: "Ria",
+        language: "Malay",
+        genre: "R&B",
+        year: 2026,
+        spotifyId: "6RuCPj6KTuXqt4Hgvw3iVY",
+        cover: "https://placehold.co/400x400/3E2A1E/E5D7C3?text=penghuni_mimpi",
+        popular: false,
+        recommended: true,
+        recent: true,
+        playlists: ["late-night", "rainy-days", "healing"]
+      },
+      {
+        id: "lagu-tiga-dukes",
+        title: "Lagu Tiga",
+        artist: "Dukes",
+        language: "Malay",
+        genre: "Alternative",
+        year: 2025,
+        spotifyId: "6ViVTewgOgggJVvbcj6piB",
+        cover: "https://placehold.co/400x400/4A3224/FBF7F0?text=Lagu+Tiga",
+        popular: true,
+        recommended: true,
+        recent: true,
+        playlists: ["late-night", "healing"]
+      },
+      {
+        id: "love-comes-back-baekhyun",
+        title: "Love Comes Back",
+        artist: "BAEKHYUN",
+        language: "Korean",
+        genre: "R&B",
+        year: 2025,
+        spotifyId: "4oJ85erciUCH6Z8ADVOCsR",
+        cover: "https://placehold.co/400x400/8A6542/FFFDF9?text=Love+Comes+Back",
+        popular: true,
+        recommended: true,
+        recent: true,
+        playlists: ["love-notes", "rainy-days", "soft-morning"]
+      },
+      {
+        id: "jinikka-kard",
+        title: "JINIKKA",
+        artist: "KARD",
+        language: "Korean",
+        genre: "R&B",
+        year: 2017,
+        spotifyId: "0Zx3KZct1ctTsBCsgL2LrH",
+        cover: "https://placehold.co/400x400/5C493C/FFFDF9?text=JINIKKA",
+        popular: false,
+        recommended: false,
+        recent: false,
+        playlists: ["late-night", "love-notes"]
+      }
+    ];
+
+    /**
+     * Six required mood playlists.
+     */
+    const PLAYLISTS = [
+      {
+        id: "late-night",
+        name: "Late Night",
+        description: "For quiet nights, deep thoughts, late-night drives and peaceful listening.",
+        cover: "https://placehold.co/600x400/261810/FBF7F0?text=Late+Night"
+      },
+      {
+        id: "soft-morning",
+        name: "Soft Morning",
+        description: "For gentle mornings, relaxing moments and positive beginnings.",
+        cover: "https://placehold.co/600x400/E5D7C3/3E2A1E?text=Soft+Morning"
+      },
+      {
+        id: "rainy-days",
+        name: "Rainy Days",
+        description: "For rainy weather, nostalgic feelings and emotional songs.",
+        cover: "https://placehold.co/600x400/5C493C/FFFDF9?text=Rainy+Days"
+      },
+      {
+        id: "love-notes",
+        name: "Love Notes",
+        description: "For romantic feelings, love songs and sweet moments.",
+        cover: "https://placehold.co/600x400/9C7A54/FFFDF9?text=Love+Notes"
+      },
+      {
+        id: "healing",
+        name: "Healing",
+        description: "For heartbreak, self-reflection, emotional recovery and comfort.",
+        cover: "https://placehold.co/600x400/73573E/FBF7F0?text=Healing"
+      },
+      {
+        id: "feel-good",
+        name: "Feel Good",
+        description: "For happy moods, positive energy and songs that make people feel good.",
+        cover: "https://placehold.co/600x400/C7AF92/261810?text=Feel+Good"
+      }
+    ];
+
+    /**
+     * Five multiple-choice questions for the Music Vibe Quiz.
+     */
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        question: "What kind of lighting matches how you usually listen to music?",
+        options: [
+          { label: "Warm lamp light or slow morning sunlight", vibe: "chill" },
+          { label: "Golden hour glow with big main-character energy", vibe: "mainCharacter" },
+          { label: "Bright, lively room ready to move and sing along", vibe: "party" },
+          { label: "Dim room or window rain while reflecting", vibe: "sad" }
+        ]
+      },
+      {
+        id: 2,
+        question: "Pick your ideal afterhours moment:",
+        options: [
+          { label: "Sipping tea or journaling in peace", vibe: "chill" },
+          { label: "Walking down the street feeling unstoppable", vibe: "mainCharacter" },
+          { label: "Hanging out with friends with high energy", vibe: "party" },
+          { label: "Sitting with memories and tender feelings", vibe: "sad" }
+        ]
+      },
+      {
+        id: 3,
+        question: "Which lyric or mood pulls you in the most?",
+        options: [
+          { label: "Gentle reassurance and calm warmth", vibe: "chill" },
+          { label: "Confidence, romance, and bright momentum", vibe: "mainCharacter" },
+          { label: "Playful hooks that lift the mood instantly", vibe: "party" },
+          { label: "Deep emotion, longing, and honest heartache", vibe: "sad" }
+        ]
+      },
+      {
+        id: 4,
+        question: "How do you choose what to play next?",
+        options: [
+          { label: "Whatever keeps the room calm and unhurried", vibe: "chill" },
+          { label: "Something that makes the moment feel cinematic", vibe: "mainCharacter" },
+          { label: "Something upbeat that gets everyone smiling", vibe: "party" },
+          { label: "Something that understands what I am feeling", vibe: "sad" }
+        ]
+      },
+      {
+        id: 5,
+        question: "What does music do best for you after a long day?",
+        options: [
+          { label: "Helps me unwind and breathe easily", vibe: "chill" },
+          { label: "Reminds me of my spark and dreaminess", vibe: "mainCharacter" },
+          { label: "Recharges my energy for a fun night", vibe: "party" },
+          { label: "Gives space for emotion and quiet healing", vibe: "sad" }
+        ]
+      }
+    ];
+
+    /**
+     * Four Music Vibe Quiz outcomes mapped to playlists and song IDs from SONGS.
+     */
+    const QUIZ_VIBES = {
+      chill: {
+        title: "Chill Soul",
+        tagline: "Calm, relaxed and peaceful music.",
+        description:
+          "You gravitate toward warm, unhurried melodies that bring ease to quiet mornings, soft evenings, and reflective pauses.",
+        recommendedPlaylists: ["soft-morning", "late-night"],
+        recommendedSongIds: ["golden-hour-jvke", "penghuni-mimpi-ria", "who-jimin"]
+      },
+      mainCharacter: {
+        title: "Main Character Energy",
+        tagline: "Confident, dreamy and uplifting music.",
+        description:
+          "You love songs that make everyday moments feel cinematic, romantic, and full of poise—whether it is golden hour or a fresh start.",
+        recommendedPlaylists: ["love-notes", "soft-morning"],
+        recommendedSongIds: ["birds-of-a-feather", "mantra-jennie", "golden-hour-jvke"]
+      },
+      party: {
+        title: "Party Lover",
+        tagline: "Energetic, fun and upbeat music.",
+        description:
+          "You bring lively energy and joy to every room, drawn to catchy hooks, bright rhythms, and tracks that lift spirits right away.",
+        recommendedPlaylists: ["feel-good"],
+        recommendedSongIds: ["apt-rose-bruno", "golden-huntrx", "soda-pop-saja-boys"]
+      },
+      sad: {
+        title: "Sad Song Enthusiast",
+        tagline: "Emotional, nostalgic and meaningful music.",
+        description:
+          "You connect deeply with expressive vocals, rainy-day atmosphere, and songs that hold space for longing, memory, and healing.",
+        recommendedPlaylists: ["rainy-days", "healing", "late-night"],
+        recommendedSongIds: ["die-with-a-smile", "penghuni-mimpi-ria", "who-jimin"]
+      }
+    };
+
+    // =======================================================================
+    // STATE MANAGEMENT & LOCAL STORAGE
+    // =======================================================================
+    const FAVOURITES_STORAGE_KEY = "afterhours_favourites_v1";
+
+    let state = {
+      currentView: "home",
+      selectedPlaylistId: null,
+      favourites: loadFavourites(),
+      discoverSearch: "",
+      discoverLanguage: "All",
+      discoverGenre: "All",
+      quizAnswers: {},
+      quizCompleted: false
+    };
+
+    function loadFavourites() {
+      try {
+        const raw = localStorage.getItem(FAVOURITES_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveFavourites() {
+      try {
+        localStorage.setItem(FAVOURITES_STORAGE_KEY, JSON.stringify(state.favourites));
+      } catch (err) {
+        showToast("Unable to save favourites in browser storage.");
+      }
+    }
+
+    function toggleFavourite(songId) {
+      const song = SONGS.find((s) => s.id === songId);
+      if (!song) return;
+
+      const idx = state.favourites.indexOf(songId);
+      if (idx === -1) {
+        state.favourites.push(songId);
+        showToast(`Added "${song.title}" to Favourites.`);
+      } else {
+        state.favourites.splice(idx, 1);
+        showToast(`Removed "${song.title}" from Favourites.`);
+      }
+
+      saveFavourites();
+      updateFavouriteBadges();
+      renderAllDynamicViews();
+    }
+
+    function clearAllFavourites() {
+      state.favourites = [];
+      saveFavourites();
+      updateFavouriteBadges();
+      renderAllDynamicViews();
+      showToast("Cleared all favourite songs.");
+    }
+
+    function updateFavouriteBadges() {
+      const count = state.favourites.length;
+      const navCount = document.getElementById("nav-fav-count");
+      const mobileNavCount = document.getElementById("mobile-nav-fav-count");
+      const mobileBadge = document.getElementById("mobile-fav-badge");
+
+      if (navCount) navCount.textContent = String(count);
+      if (mobileNavCount) mobileNavCount.textContent = String(count);
+      if (mobileBadge) mobileBadge.textContent = `${count} favourites`;
+    }
+
+    // =======================================================================
+    // TOAST NOTIFICATION HELPER (NO alert() OR confirm())
+    // =======================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("status-toast");
+      const toastText = document.getElementById("status-toast-text");
+      if (!toast || !toastText) return;
+
+      toastText.textContent = message;
+      toast.classList.remove("hidden");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        hideToast();
+      }, 2800);
+    }
+
+    function hideToast() {
+      const toast = document.getElementById("status-toast");
+      if (toast) toast.classList.add("hidden");
+    }
+
+    // =======================================================================
+    // NAVIGATION & MOBILE MENU
+    // =======================================================================
+    function navigateTo(viewName) {
+      const validViews = ["home", "discover", "playlists", "favourites", "about"];
+      const targetView = validViews.includes(viewName) ? viewName : "home";
+      state.currentView = targetView;
+
+      if (targetView !== "playlists") {
+        state.selectedPlaylistId = null;
+      }
+
+      // Hide all page views
+      document.querySelectorAll(".page-view").forEach((el) => {
+        el.classList.add("hidden");
+      });
+
+      // Show selected view
+      const activeViewEl = document.getElementById(`view-${targetView}`);
+      if (activeViewEl) {
+        activeViewEl.classList.remove("hidden");
+        activeViewEl.classList.remove("fade-in");
+        void activeViewEl.offsetWidth; // trigger reflow for smooth fade
+        activeViewEl.classList.add("fade-in");
+      }
+
+      // Update desktop nav active state
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const isCurrent = btn.getAttribute("data-nav") === targetView;
+        btn.className = isCurrent
+          ? "nav-btn px-4 py-2 rounded-full text-sm font-semibold bg-espresso text-ivory transition-all"
+          : "nav-btn px-4 py-2 rounded-full text-sm font-medium text-espresso/80 hover:text-espresso hover:bg-beige transition-all";
+      });
+
+      // Update mobile nav active state
+      document.querySelectorAll(".mobile-nav-btn").forEach((btn) => {
+        const isCurrent = btn.getAttribute("data-nav") === targetView;
+        btn.className = isCurrent
+          ? "mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-semibold bg-espresso text-ivory transition-colors"
+          : "mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-medium text-espresso hover:bg-beige transition-colors";
+      });
+
+      // Close mobile menu when navigating
+      closeMobileMenu();
+
+      renderAllDynamicViews();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const toggle = document.getElementById("mobile-menu-toggle");
+      const openIcon = document.getElementById("menu-icon-open");
+      const closeIcon = document.getElementById("menu-icon-close");
+      if (!menu) return;
+
+      const isHidden = menu.classList.contains("hidden");
+      if (isHidden) {
+        menu.classList.remove("hidden");
+        if (toggle) toggle.setAttribute("aria-expanded", "true");
+        if (openIcon) openIcon.classList.add("hidden");
+        if (closeIcon) closeIcon.classList.remove("hidden");
+      } else {
+        closeMobileMenu();
+      }
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const toggle = document.getElementById("mobile-menu-toggle");
+      const openIcon = document.getElementById("menu-icon-open");
+      const closeIcon = document.getElementById("menu-icon-close");
+      if (menu) menu.classList.add("hidden");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+      if (openIcon) openIcon.classList.remove("hidden");
+      if (closeIcon) closeIcon.classList.add("hidden");
+    }
+
+    function scrollToQuiz() {
+      if (state.currentView !== "home") {
+        navigateTo("home");
+        setTimeout(() => {
+          const quizEl = document.getElementById("music-vibe-quiz");
+          if (quizEl) quizEl.scrollIntoView({ behavior: "smooth" });
+        }, 120);
+      } else {
+        const quizEl = document.getElementById("music-vibe-quiz");
+        if (quizEl) quizEl.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    // =======================================================================
+    // OFFICIAL SPOTIFY LINK BUILDER & SONG CARD RENDERER
+    // =======================================================================
+    function getOfficialSpotifyTrackUrl(spotifyId) {
+      return `https://open.spotify.com/track/${encodeURIComponent(spotifyId)}`;
+    }
+
+    function getAdditionalStreamingLinks(song) {
+      const links = [];
+      if (song.appleMusicUrl) {
+        links.push({ label: "Apple Music", url: song.appleMusicUrl });
+      }
+      if (song.youtubeMusicUrl) {
+        links.push({ label: "YouTube Music", url: song.youtubeMusicUrl });
+      }
+      return links;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * Renders a song card with album artwork, title, artist, language, genre,
+     * release year, favourite heart toggle, and official "Listen on Spotify" link.
+     * Uses NO fake play/pause buttons and NO Spotify embed/iframe.
+     */
+    function renderSongCard(song) {
+      const isFav = state.favourites.includes(song.id);
+      const spotifyUrl = getOfficialSpotifyTrackUrl(song.spotifyId);
+      const extraLinks = getAdditionalStreamingLinks(song);
+      const fallbackCover = `https://placehold.co/400x400/E5D7C3/3E2A1E?text=${encodeURIComponent(song.title)}`;
+
+      return `
+        <article class="rounded-2xl bg-ivory border border-sand p-4 sm:p-5 shadow-card hover:border-caramel/70 transition-all flex flex-col justify-between gap-4">
+          <div class="space-y-3.5">
+            <!-- Artwork & Favourite Heart -->
+            <div class="relative rounded-xl overflow-hidden bg-beige border border-sand/70 aspect-square">
+              <img
+                src="${escapeHtml(song.cover)}"
+                onerror="this.onerror=null;this.src='${fallbackCover}';"
+                alt="${escapeHtml(song.title)} by ${escapeHtml(song.artist)}"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <button
+                type="button"
+                onclick="toggleFavourite('${escapeHtml(song.id)}')"
+                aria-label="${isFav ? `Remove ${escapeHtml(song.title)} from favourites` : `Add ${escapeHtml(song.title)} to favourites`}"
+                aria-pressed="${isFav}"
+                class="absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-sm ${
+                  isFav
+                    ? "bg-espresso text-ivory"
+                    : "bg-ivory/95 text-espresso hover:bg-beige"
+                }"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Song Metadata -->
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs font-medium">
+                <span class="px-2.5 py-0.5 rounded-full bg-beige text-espresso">${escapeHtml(song.language)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-cream border border-sand text-caramel">${escapeHtml(song.genre)}</span>
+                ${
+                  song.year
+                    ? `<span class="px-2 py-0.5 rounded-full text-espresso/65">${escapeHtml(song.year)}</span>`
+                    : ""
+                }
+              </div>
+
+              <h3 class="font-serif text-xl font-bold text-espresso leading-snug pt-0.5">
+                ${escapeHtml(song.title)}
+              </h3>
+              <p class="text-sm text-espresso/75">
+                ${escapeHtml(song.artist)}
+              </p>
+            </div>
+          </div>
+
+          <!-- Official Spotify Listening Button -->
+          <div class="space-y-2">
+            <a
+              href="${spotifyUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3 px-4 rounded-xl bg-espresso text-ivory hover:bg-cocoa transition-colors text-sm font-medium inline-flex items-center justify-center gap-2.5 shadow-sm"
+            >
+              <!-- Spotify-inspired listening wave icon -->
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h2M9 8v8M13 5v14M17 9v6M21 12h-1" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Listen on Spotify</span>
+              <svg class="w-3.5 h-3.5 opacity-80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            ${
+              extraLinks.length > 0
+                ? `<div class="flex flex-wrap gap-2 pt-0.5">
+                    ${extraLinks
+                      .map(
+                        (item) => `
+                      <a
+                        href="${escapeHtml(item.url)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex-1 text-center py-2 px-3 rounded-xl bg-beige text-espresso border border-sand hover:bg-sand transition-colors text-xs font-medium"
+                      >
+                        ${escapeHtml(item.label)}
+                      </a>
+                    `
+                      )
+                      .join("")}
+                  </div>`
+                : ""
+            }
+          </div>
+        </article>
+      `;
+    }
+
+    // =======================================================================
+    // HOME PAGE RENDERING
+    // =======================================================================
+    function renderHomePage() {
+      // Featured Playlists (first 3 on Home with easy jump to full 6)
+      const featuredEl = document.getElementById("home-featured-playlists");
+      if (featuredEl) {
+        featuredEl.innerHTML = PLAYLISTS.slice(0, 3)
+          .map((pl) => renderPlaylistCard(pl))
+          .join("");
+      }
+
+      // Recommended Songs
+      const recEl = document.getElementById("home-recommended-songs");
+      if (recEl) {
+        const recSongs = SONGS.filter((s) => s.recommended).slice(0, 6);
+        recEl.innerHTML = recSongs.map((s) => renderSongCard(s)).join("");
+      }
+
+      // Popular Music Selections
+      const popEl = document.getElementById("home-popular-songs");
+      if (popEl) {
+        const popSongs = SONGS.filter((s) => s.popular).slice(0, 6);
+        popEl.innerHTML = popSongs.map((s) => renderSongCard(s)).join("");
+      }
+
+      // Recently Added Songs
+      const recentEl = document.getElementById("home-recent-songs");
+      if (recentEl) {
+        const recentSongs = SONGS.filter((s) => s.recent).slice(0, 6);
+        recentEl.innerHTML = recentSongs.map((s) => renderSongCard(s)).join("");
+      }
+
+      renderQuiz();
+    }
+
+    // =======================================================================
+    // PLAYLISTS PAGE & INTERACTION RENDERING
+    // =======================================================================
+    function getSongsForPlaylist(playlistId) {
+      return SONGS.filter((song) => Array.isArray(song.playlists) && song.playlists.includes(playlistId));
+    }
+
+    function renderPlaylistCard(playlist) {
+      const count = getSongsForPlaylist(playlist.id).length;
+      const fallbackCover = `https://placehold.co/600x400/E5D7C3/3E2A1E?text=${encodeURIComponent(playlist.name)}`;
+
+      return `
+        <article
+          onclick="openPlaylist('${escapeHtml(playlist.id)}')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter')openPlaylist('${escapeHtml(playlist.id)}')"
+          class="cursor-pointer rounded-2xl bg-ivory border border-sand overflow-hidden shadow-card hover:border-caramel hover:shadow-soft transition-all flex flex-col group"
+        >
+          <div class="aspect-[16/10] w-full overflow-hidden bg-beige border-b border-sand/60">
+            <img
+              src="${escapeHtml(playlist.cover)}"
+              onerror="this.onerror=null;this.src='${fallbackCover}';"
+              alt="${escapeHtml(playlist.name)} playlist cover"
+              class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-serif text-2xl font-bold text-espresso">${escapeHtml(playlist.name)}</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-beige text-espresso shrink-0">
+                  ${count} ${count === 1 ? "song" : "songs"}
+                </span>
+              </div>
+              <p class="text-sm text-espresso/75 leading-relaxed">
+                ${escapeHtml(playlist.description)}
+              </p>
+            </div>
+            <div class="pt-1 text-xs font-semibold text-caramel group-hover:text-espresso transition-colors">
+              Open playlist →
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function openPlaylist(playlistId) {
+      const exists = PLAYLISTS.some((p) => p.id === playlistId);
+      if (!exists) return;
+
+      state.selectedPlaylistId = playlistId;
+      navigateTo("playlists");
+    }
+
+    function closePlaylistDetail() {
+      state.selectedPlaylistId = null;
+      renderPlaylistsPage();
+    }
+
+    function renderPlaylistsPage() {
+      const overviewEl = document.getElementById("playlists-overview");
+      const detailEl = document.getElementById("playlist-detail");
+      const gridEl = document.getElementById("playlists-grid");
+
+      if (gridEl) {
+        gridEl.innerHTML = PLAYLISTS.map((pl) => renderPlaylistCard(pl)).join("");
+      }
+
+      if (!state.selectedPlaylistId) {
+        if (overviewEl) overviewEl.classList.remove("hidden");
+        if (detailEl) detailEl.classList.add("hidden");
+        return;
+      }
+
+      const playlist = PLAYLISTS.find((p) => p.id === state.selectedPlaylistId);
+      if (!playlist) {
+        state.selectedPlaylistId = null;
+        renderPlaylistsPage();
+        return;
+      }
+
+      if (overviewEl) overviewEl.classList.add("hidden");
+      if (detailEl) detailEl.classList.remove("hidden");
+
+      const songs = getSongsForPlaylist(playlist.id);
+      const fallbackCover = `https://placehold.co/600x400/E5D7C3/3E2A1E?text=${encodeURIComponent(playlist.name)}`;
+
+      const headerEl = document.getElementById("playlist-detail-header");
+      if (headerEl) {
+        headerEl.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-4 rounded-2xl overflow-hidden border border-sand bg-beige aspect-[4/3]">
+              <img
+                src="${escapeHtml(playlist.cover)}"
+                onerror="this.onerror=null;this.src='${fallbackCover}';"
+                alt="${escapeHtml(playlist.name)}"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="md:col-span-8 space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-beige text-xs font-semibold text-caramel">
+                <span>Playlist</span>
+                <span>•</span>
+                <span>${songs.length} ${songs.length === 1 ? "song" : "songs"}</span>
+              </div>
+              <h1 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">${escapeHtml(playlist.name)}</h1>
+              <p class="text-sm sm:text-base text-espresso/80 leading-relaxed max-w-2xl">
+                ${escapeHtml(playlist.description)}
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      const songsEl = document.getElementById("playlist-detail-songs");
+      if (songsEl) {
+        if (songs.length === 0) {
+          songsEl.innerHTML = `
+            <div class="col-span-full rounded-2xl bg-ivory border border-sand p-8 text-center text-sm text-espresso/75">
+              No tracks are currently assigned to this playlist.
+            </div>
+          `;
+        } else {
+          songsEl.innerHTML = songs.map((s) => renderSongCard(s)).join("");
+        }
+      }
+    }
+
+    // =======================================================================
+    // DISCOVER PAGE SEARCH & FILTERS
+    // =======================================================================
+    const LANGUAGE_OPTIONS = [
+      { id: "All", label: "All Songs" },
+      { id: "Malay", label: "Malay" },
+      { id: "English", label: "English" },
+      { id: "Korean", label: "Korean" },
+      { id: "Popular", label: "Popular" },
+      { id: "Trending", label: "Trending" },
+      { id: "Recent", label: "Recently Added" }
+    ];
+
+    const GENRE_OPTIONS = ["All", "Pop", "R&B", "Indie", "Acoustic", "Alternative", "Ballad"];
+
+    function renderFilterButtons() {
+      const langGroup = document.getElementById("language-filter-group");
+      const genreGroup = document.getElementById("genre-filter-group");
+
+      if (langGroup) {
+        langGroup.innerHTML = LANGUAGE_OPTIONS.map((opt) => {
+          const active = state.discoverLanguage === opt.id;
+          return `
+            <button
+              type="button"
+              onclick="setDiscoverLanguage('${escapeHtml(opt.id)}')"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                active
+                  ? "bg-espresso text-ivory shadow-sm"
+                  : "bg-cream text-espresso border border-sand hover:bg-beige"
+              }"
+            >
+              ${escapeHtml(opt.label)}
+            </button>
+          `;
+        }).join("");
+      }
+
+      if (genreGroup) {
+        genreGroup.innerHTML = GENRE_OPTIONS.map((genre) => {
+          const active = state.discoverGenre === genre;
+          const label = genre === "All" ? "All Genres" : genre;
+          return `
+            <button
+              type="button"
+              onclick="setDiscoverGenre('${escapeHtml(genre)}')"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                active
+                  ? "bg-caramel text-ivory shadow-sm"
+                  : "bg-cream text-espresso border border-sand hover:bg-beige"
+              }"
+            >
+              ${escapeHtml(label)}
+            </button>
+          `;
+        }).join("");
+      }
+    }
+
+    function setDiscoverLanguage(lang) {
+      state.discoverLanguage = lang;
+      applyDiscoverFilters();
+    }
+
+    function setDiscoverGenre(genre) {
+      state.discoverGenre = genre;
+      applyDiscoverFilters();
+    }
+
+    function filterDiscoverByLanguage(lang) {
+      state.discoverLanguage = lang;
+      state.discoverGenre = "All";
+      state.discoverSearch = "";
+      const input = document.getElementById("discover-search");
+      if (input) input.value = "";
+      navigateTo("discover");
+    }
+
+    function filterDiscoverByTag(tag) {
+      state.discoverGenre = "All";
+      state.discoverSearch = "";
+      const input = document.getElementById("discover-search");
+      if (input) input.value = "";
+
+      if (tag === "popular") state.discoverLanguage = "Popular";
+      else if (tag === "recent") state.discoverLanguage = "Recent";
+      else state.discoverLanguage = "All";
+
+      navigateTo("discover");
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById("discover-search");
+      if (input) input.value = "";
+      state.discoverSearch = "";
+      applyDiscoverFilters();
+    }
+
+    function resetDiscoverFilters() {
+      state.discoverSearch = "";
+      state.discoverLanguage = "All";
+      state.discoverGenre = "All";
+      const input = document.getElementById("discover-search");
+      if (input) input.value = "";
+      applyDiscoverFilters();
+    }
+
+    function applyDiscoverFilters() {
+      const input = document.getElementById("discover-search");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const query = input ? input.value.trim().toLowerCase() : state.discoverSearch.toLowerCase();
+      state.discoverSearch = query;
+
+      if (clearBtn) {
+        if (query.length > 0) clearBtn.classList.remove("hidden");
+        else clearBtn.classList.add("hidden");
+      }
+
+      renderFilterButtons();
+
+      const filtered = SONGS.filter((song) => {
+        // Language / Highlight filter
+        if (state.discoverLanguage === "Malay" && song.language !== "Malay") return false;
+        if (state.discoverLanguage === "English" && song.language !== "English") return false;
+        if (state.discoverLanguage === "Korean" && song.language !== "Korean") return false;
+        if (state.discoverLanguage === "Popular" && !song.popular) return false;
+        if (state.discoverLanguage === "Trending" && !song.recent && !song.popular) return false;
+        if (state.discoverLanguage === "Recent" && !song.recent) return false;
+
+        // Genre filter
+        if (state.discoverGenre !== "All" && song.genre !== state.discoverGenre) return false;
+
+        // Search query filter (title, artist, language, genre, year)
+        if (query.length > 0) {
+          const haystack = `${song.title} ${song.artist} ${song.language} ${song.genre} ${song.year || ""}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+
+        return true;
+      });
+
+      const gridEl = document.getElementById("discover-songs-grid");
+      const emptyEl = document.getElementById("discover-empty-state");
+      const countEl = document.getElementById("discover-results-count");
+
+      if (countEl) {
+        countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "song" : "songs"}`;
+      }
+
+      if (filtered.length === 0) {
+        if (gridEl) gridEl.innerHTML = "";
+        if (emptyEl) emptyEl.classList.remove("hidden");
+      } else {
+        if (emptyEl) emptyEl.classList.add("hidden");
+        if (gridEl) gridEl.innerHTML = filtered.map((s) => renderSongCard(s)).join("");
+      }
+    }
+
+    // =======================================================================
+    // FAVOURITES PAGE RENDERING
+    // =======================================================================
+    function renderFavouritesPage() {
+      const gridEl = document.getElementById("favourites-songs-grid");
+      const emptyEl = document.getElementById("favourites-empty-state");
+      const clearBtn = document.getElementById("clear-favourites-btn");
+
+      const favSongs = SONGS.filter((song) => state.favourites.includes(song.id));
+
+      if (favSongs.length === 0) {
+        if (gridEl) gridEl.innerHTML = "";
+        if (emptyEl) emptyEl.classList.remove("hidden");
+        if (clearBtn) clearBtn.classList.add("hidden");
+      } else {
+        if (emptyEl) emptyEl.classList.add("hidden");
+        if (clearBtn) clearBtn.classList.remove("hidden");
+        if (gridEl) gridEl.innerHTML = favSongs.map((s) => renderSongCard(s)).join("");
+      }
+    }
+
+    // =======================================================================
+    // INTERACTIVE MUSIC VIBE QUIZ
+    // =======================================================================
+    function selectQuizAnswer(questionId, vibeKey) {
+      state.quizAnswers[questionId] = vibeKey;
+      renderQuiz();
+    }
+
+    function submitQuiz() {
+      const answeredCount = Object.keys(state.quizAnswers).length;
+      if (answeredCount < QUIZ_QUESTIONS.length) {
+        showToast(`Please answer all ${QUIZ_QUESTIONS.length} questions (${answeredCount}/${QUIZ_QUESTIONS.length} answered).`);
+        return;
+      }
+      state.quizCompleted = true;
+      renderQuiz();
+    }
+
+    function retakeQuiz() {
+      state.quizAnswers = {};
+      state.quizCompleted = false;
+      renderQuiz();
+    }
+
+    function computeTopVibe() {
+      const scores = { chill: 0, mainCharacter: 0, party: 0, sad: 0 };
+      Object.values(state.quizAnswers).forEach((vibe) => {
+        if (scores[vibe] !== undefined) {
+          scores[vibe] += 1;
+        }
+      });
+
+      let bestVibe = "chill";
+      let bestScore = -1;
+      Object.entries(scores).forEach(([key, val]) => {
+        if (val > bestScore) {
+          bestScore = val;
+          bestVibe = key;
+        }
+      });
+
+      return QUIZ_VIBES[bestVibe] || QUIZ_VIBES.chill;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      if (!container) return;
+
+      if (state.quizCompleted) {
+        const result = computeTopVibe();
+        const recommendedSongs = SONGS.filter((s) => result.recommendedSongIds.includes(s.id));
+        const recommendedPlaylists = PLAYLISTS.filter((p) => result.recommendedPlaylists.includes(p.id));
+
+        container.innerHTML = `
+          <div class="rounded-2xl bg-cream border border-sand p-6 sm:p-8 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-sand pb-6">
+              <div class="space-y-1.5">
+                <span class="text-xs uppercase tracking-widest text-caramel font-semibold">Your Music Vibe</span>
+                <h3 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">${escapeHtml(result.title)}</h3>
+                <p class="font-serif italic text-lg text-caramel">${escapeHtml(result.tagline)}</p>
+                <p class="text-sm text-espresso/80 pt-1 max-w-2xl leading-relaxed">
+                  ${escapeHtml(result.description)}
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="retakeQuiz()"
+                class="self-start sm:self-center px-5 py-2.5 rounded-full bg-beige border border-sand text-sm font-medium text-espresso hover:bg-sand transition-colors shrink-0"
+              >
+                Retake Quiz
+              </button>
+            </div>
+
+            <!-- Matching Playlists -->
+            <div class="space-y-3">
+              <h4 class="font-serif text-xl font-bold text-espresso">Matching Playlists</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${recommendedPlaylists
+                  .map(
+                    (pl) => `
+                  <button
+                    type="button"
+                    onclick="openPlaylist('${escapeHtml(pl.id)}')"
+                    class="text-left rounded-2xl bg-ivory border border-sand p-4 hover:border-caramel transition-all space-y-1"
+                  >
+                    <p class="font-serif text-lg font-bold text-espresso">${escapeHtml(pl.name)} →</p>
+                    <p class="text-xs text-espresso/75 line-clamp-2">${escapeHtml(pl.description)}</p>
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <!-- Recommended Songs with Official Spotify Links -->
+            <div class="space-y-4">
+              <h4 class="font-serif text-xl font-bold text-espresso">Recommended Tracks For Your Vibe</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${recommendedSongs.map((s) => renderSongCard(s)).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const answeredCount = Object.keys(state.quizAnswers).length;
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          ${QUIZ_QUESTIONS.map((q, idx) => {
+            const selected = state.quizAnswers[q.id];
+            return `
+              <div class="rounded-2xl bg-cream border border-sand/90 p-5 sm:p-6 space-y-3.5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-caramel">
+                  Question ${idx + 1} of ${QUIZ_QUESTIONS.length}
+                </p>
+                <h3 class="font-serif text-xl font-bold text-espresso">
+                  ${escapeHtml(q.question)}
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  ${q.options
+                    .map((opt) => {
+                      const isSelected = selected === opt.vibe;
+                      return `
+                        <button
+                          type="button"
+                          onclick="selectQuizAnswer(${q.id}, '${escapeHtml(opt.vibe)}')"
+                          aria-pressed="${isSelected}"
+                          class="text-left p-3.5 rounded-xl text-sm transition-all border ${
+                            isSelected
+                              ? "bg-espresso text-ivory border-espresso font-medium shadow-sm"
+                              : "bg-ivory text-espresso border-sand hover:bg-beige"
+                          }"
+                        >
+                          ${escapeHtml(opt.label)}
+                        </button>
+                      `;
+                    })
+                    .join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+            <p class="text-sm text-espresso/75">
+              Answered ${answeredCount} of ${QUIZ_QUESTIONS.length} questions
+            </p>
+            <button
+              type="button"
+              onclick="submitQuiz()"
+              class="px-7 py-3.5 rounded-full bg-espresso text-ivory text-sm sm:text-base font-medium hover:bg-cocoa transition-colors shadow-sm"
+            >
+              Reveal My Music Vibe
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =======================================================================
+    // INITIALIZATION
+    // =======================================================================
+    function renderAllDynamicViews() {
+      renderHomePage();
+      applyDiscoverFilters();
+      renderPlaylistsPage();
+      renderFavouritesPage();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        updateFavouriteBadges();
+        navigateTo("home");
+      } catch (err) {
+        showToast("Something went wrong while loading afterhours.");
+      }
+    });
+  </script>
+</body>
+</html>
